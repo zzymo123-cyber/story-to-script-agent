@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "story-to-script-agent"
+version = "0.1.0"
+description = "LangGraph-based resumable story-to-short-drama agent wrapper for the existing story-to-script Codex skill."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "langgraph>=1.2.0",
+    "langgraph-checkpoint-sqlite>=3.0.1",
+    "openai>=2.0.0",
+    "typing-extensions>=4.14.0",
+]
+
+[project.scripts]
+story-to-script-agent = "story_to_script_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
