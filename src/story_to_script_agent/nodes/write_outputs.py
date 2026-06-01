@@ -10,12 +10,15 @@ from ..state import StoryState
 def write_outputs(state: StoryState, skill_loader: SkillLoader) -> dict[str, Any]:
     updates: dict[str, Any] = {"stage": "write_outputs", "status": "complete"}
     artifact_updates = dict(state.get("artifacts", {}))
+    # Build a mutable next_state so each persist_artifact_update call sees
+    # all previously added keys (not just the original state artifacts).
+    next_state = dict(state)
     for key in ["characters", "appearance", "locations", "overview"]:
         if key not in artifact_updates:
             content = skill_loader.asset_template(f"{key}")
             artifact_updates[key] = content
-            persist_artifact_update(state, key, content, "write_outputs")
-    next_state = dict(state)
+            next_state["artifacts"] = artifact_updates
+            persist_artifact_update(next_state, key, content, "write_outputs")
     next_state["artifacts"] = artifact_updates
     next_state["stage"] = "write_outputs"
     next_state["status"] = "complete"

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from ..io_utils import persist_artifact_update
@@ -21,7 +22,7 @@ def detect_type(
         ]
     )
     content = llm.generate("type_detector", skill_loader.core_context(), prompt + "\n\n" + user_prompt)
-    genre = "悬疑" if "主类型：悬疑" in content else "世情"
+    genre = "悬疑" if re.search(r"主类型[：:]\s*[*]{0,2}悬疑", content) else "世情"
     update = persist_artifact_update(state, "type_detection", content, "type_detector")
     update["genre"] = genre
     return update

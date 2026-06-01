@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -13,6 +14,9 @@ from .state import initial_state
 
 
 def main() -> None:
+    # Ensure UTF-8 output on Windows GBK terminals
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(prog="story-to-script-agent")
     subparsers = parser.add_subparsers(dest="command", required=True)
 

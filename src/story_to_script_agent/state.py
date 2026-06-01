@@ -25,6 +25,7 @@ class StoryState(TypedDict):
     confirmations: dict[str, Any]
     artifacts: dict[str, Any]
     gate_results: dict[str, GateResult]
+    retry_counts: dict[str, int]
     risks: list[str]
     current_episode: int
     total_episodes: int
@@ -43,6 +44,7 @@ def initial_state(story_path: str, title: str, output_dir: str) -> StoryState:
         "confirmations": {},
         "artifacts": {},
         "gate_results": {},
+        "retry_counts": {},
         "risks": [],
         "current_episode": 0,
         "total_episodes": 0,

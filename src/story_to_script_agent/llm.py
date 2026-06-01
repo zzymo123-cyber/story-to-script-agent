@@ -13,21 +13,23 @@ class LLMClient:
     model: str
 
     def generate(self, stage: str, system_prompt: str, user_prompt: str) -> str:
-        api_key = os.getenv("OPENAI_API_KEY")
+        api_key = os.getenv("AI_STUDIO_TOKEN")
         if not api_key:
             return self._offline_generate(stage, user_prompt)
 
-        from openai import OpenAI
+        import anthropic
 
-        client = OpenAI(api_key=api_key)
-        response = client.responses.create(
-            model=self.model,
-            input=[
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
-            ],
+        client = anthropic.Anthropic(
+            api_key=api_key,
+            base_url="https://idealab.alibaba-inc.com/api/anthropic",
         )
-        return response.output_text
+        response = client.messages.create(
+            model=self.model,
+            max_tokens=16384,
+            system=system_prompt,
+            messages=[{"role": "user", "content": user_prompt}],
+        )
+        return response.content[0].text
 
     def _offline_generate(self, stage: str, user_prompt: str) -> str:
         source_text = self._extract_source_text(user_prompt)
